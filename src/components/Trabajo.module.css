@@ -23,6 +23,33 @@
   color: var(--ink-2);
 }
 
+/* The app gets the wide column for its screenshot: the map is what explains it */
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem;
+  align-items: start;
+  padding-top: 2rem;
+}
+
+.note {
+  margin-top: .9rem;
+  font-size: .9rem;
+  color: var(--ink-3);
+}
+
+.appLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Each pair reads left to right: the second tool picks up where the first one stops */
 .pair {
   display: grid;
@@ -135,6 +162,7 @@
 }
 
 @media (max-width: 880px) {
+  .app { grid-template-columns: 1fr; gap: 1.25rem; }
   .pair { grid-template-columns: 1fr; }
   .work { grid-row: auto; grid-template-rows: none; }
   .work, .work + .work { padding: 2rem 0 0; border-left: 0; }

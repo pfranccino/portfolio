@@ -1,0 +1,16 @@
+{
+  "id": "leonidario",
+  "title": "Leonidario",
+  "kicker": "Astro · TypeScript · Leaflet · Firebase",
+  "question": "¿Qué te falta encontrar en GTA 6?",
+  "description": "Un mapa interactivo de Leonida, el estado de GTA 6, en español e inglés. Funciona como un álbum: cada zona es una página y vas pegando láminas a medida que encuentras cosas. Tiene más de 13.000 puntos y arma un recorrido con los que te quedan más cerca.",
+  "note": "Sitio de fans, sin relación con Rockstar ni Take-Two.",
+  "links": [
+    { "label": "Abrir leonidario.app", "href": "https://leonidario.app/" },
+    { "label": "Ver en GitHub", "href": "https://github.com/pfranccino/leonidario" }
+  ],
+  "image": {
+    "source": "Captura de leonidario.app · Mapa: gtadb.org",
+    "alt": "Leonidario abierto en la zona de Vice City: a la izquierda, la lista de aros de básquet por encontrar; a la derecha, el mapa con su ubicación."
+  }
+}
