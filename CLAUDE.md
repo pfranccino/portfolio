@@ -52,6 +52,7 @@ Where yellow goes: the block behind "gratis" in the H1, the header/favicon "P" b
 
 - Title: **Staff Android Engineer** at MACH since 2026 · 09, in squad Prisma (owns the app's PIN and 2FA). Joined MACH as Junior in 2021 · 08; the 2021 · 08 a 2026 · 08 row is plain "Desarrollador Android" (Paul wants it general: Junior to Staff, no intermediate levels or dates). Onboarding and Recuperación de Cuenta belong to that era, not to Staff.
 - H1: "Hago apps y herramientas gratis. / Y te muestro cómo las construyo." with "gratis" on the yellow block (`.mark` in `Hero.module.css`). It matches the Instagram bio. The job title appears from Sobre down.
+- The page title, description and og-image say the same as the H1. When og-image.jpg changes, raise its `?v=` in `index.html` so chat apps drop the cached one.
 - Section order: Trabajo and Skills right after the hero, then Sobre, Stack, Experiencia, Artículos. The nav follows the same order.
 - The large portrait lives in the hero (right column, LCP, preloaded in `index.html`). Sobre has no photo.
 - Stats must be true on the day you deploy. Today: **+7** años en Android (since 2019-05), **4** herramientas open-source (public tool repos: toml-deps-checker, deps-changelog-diff, android-gradle-analyzer, android-module-map; the pfranccino-dev-skills plugin repo is linked but not counted), **6** artículos en Medium (count the RSS feed). Update them when reality changes; never round up.
@@ -82,7 +83,7 @@ Where yellow goes: the block behind "gratis" in the H1, the header/favicon "P" b
 - Every link's accessible name starts with its visible text (WCAG 2.5.3), then adds "(se abre en otra pestaña)" when it opens another site.
 - The active nav item carries `aria-current="location"` and weight 650, because its yellow underline is only 1.45:1 in light mode. The burger shows a visible "Menú" / "Cerrar" label, and on phones the theme button lives inside the drawer.
 - Hover effects only on things that are clickable.
-- Breakpoints: 880px, 760px (mobile nav), 520px (tighter header). No horizontal scroll at 375px; long words use `overflow-wrap: anywhere`.
+- Breakpoints: 880px (drawer nav), 760px, 520px (tighter header). No horizontal scroll at 375px; long words use `overflow-wrap: anywhere`.
 
 ## Architecture
 

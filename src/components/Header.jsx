@@ -53,7 +53,7 @@ const Header = () => {
   }, []);
 
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth > 760) setMenuOpen(false); };
+    const onResize = () => { if (window.innerWidth > 880) setMenuOpen(false); };
     window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
   }, []);
