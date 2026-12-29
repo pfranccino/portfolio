@@ -17,7 +17,7 @@ node scripts/optimize-images.js # regenerate public/img/*.webp from src/assets/p
 
 ## Design direction
 
-Design Read: personal portfolio for Android hiring managers and engineering leads evaluating a Staff engineer. Swiss/technical editorial, cool graphite on paper with one signal-yellow accent. Dials **VARIANCE 6 / MOTION 2 / DENSITY 4** (taste scale, 1 to 10); antislop dials **ENERGY 2 / RHYTHM 3 / MOTION 2** (antislop scale, 1 to 3). Rebranded 2026-10-11 when Paul moved to Staff; the green/ember design before it is retired.
+Design Read: personal site for people who arrive from Paul's videos and want to see what he builds. Since 2026-12-29 the goal is to be known, not to be hired: what he makes comes first and the job history sits lower. Swiss/technical editorial, cool graphite on paper with one signal-yellow accent. Dials **VARIANCE 6 / MOTION 2 / DENSITY 4** (taste scale, 1 to 10); antislop dials **ENERGY 2 / RHYTHM 3 / MOTION 2** (antislop scale, 1 to 3). Rebranded 2026-10-11 when Paul moved to Staff; the green/ember design before it is retired.
 
 The identity comes from the copy: first-person, Chilean Spanish, specific ("desde el barro", el asado, Lego). The visuals support that voice instead of competing with it. Every decision below has a one-line reason; keep the reason when you change the decision.
 
@@ -30,10 +30,9 @@ The identity comes from the copy: first-person, Chilean Spanish, specific ("desd
 | `--accent` | #F2C230 | #F2C230 | Lego-brick yellow: building blocks, the "construyendo" voice, modular architecture |
 | `--on-accent` / `--on-accent-2` | #15181B / #4A3F12 | same | Text on yellow (10.6:1 and 6.2:1) |
 | `--accent-text` / `--focus` | `--ink` | `--accent` | Yellow is 1.45:1 on light `--bg`, so in light mode it is **only a fill** (marks, underlines, bars, blocks), never text or the focus ring |
-| `--ok` | #1F7A45 | #4CC27A | Only for the "disponible" status dot |
 | `--code-*` | dark in both themes | | Terminal previews, all checked on `--code-bg` |
 
-Where yellow goes: the block behind "Staff" in the H1, the header/favicon "P" block, link underlines (3px), the active nav underline, the top rule of the current job, and the full Contacto block. Nowhere else. A stripe or bar that marks no state does not get yellow (antislop: colored stripe without meaning).
+Where yellow goes: the block behind "gratis" in the H1, the header/favicon "P" block, link underlines (3px), the active nav underline, the top rule of the current job, and the full Contacto block. Nowhere else. A stripe or bar that marks no state does not get yellow (antislop: colored stripe without meaning).
 
 **Fonts** (self-hosted with `@fontsource-variable`, imported in `src/index.css`):
 - Archivo Variable for display and body. Display uses the width axis (`font-stretch` 108 to 125%) at weight 650 to 800: a wide grotesk that reads as an engineering drawing. Body stays at 100%.
@@ -41,20 +40,20 @@ Where yellow goes: the block behind "Staff" in the H1, the header/favicon "P" bl
 
 **Radius**: `--radius` (2px) for everything: buttons, photos, cards, previews. Square like a technical drawing; 2px so edges don't alias.
 
-**Layout**: sections use `.wrap` (max-width 1280px) and `.sec`. Section heads are a single plain `.sec-title` (wide Archivo), optionally followed by a stacked `.sec-lede`. No section numbers, no eyebrows above section titles (the hero eyebrow is the only one). Each section uses a different layout family: split hero, bio + stat column, 4-col spec grid, paired tools with subgrid-aligned previews, skill rows with their install command, dated role rows, featured + series + older articles, yellow contact block.
+**Layout**: sections use `.wrap` (max-width 1280px) and `.sec`. Section heads are a single plain `.sec-title` (wide Archivo), optionally followed by a stacked `.sec-lede`. No section numbers, no eyebrows above section titles (the hero has none either). Each section uses a different layout family: split hero, bio + stat column, 4-col spec grid, paired tools with subgrid-aligned previews, skill rows with their install command, dated role rows, featured + series + older articles, yellow contact block.
 
 **Logo**: the yellow block with a P drawn as an SVG path (`Header.jsx`, favicon in `index.html`), never a font glyph, so the header and the tab show the same mark.
 
-**Motion** (MOTION 2): the H1 plays once on load (the three words drop like Lego bricks, then the yellow block snaps in behind "Staff"; purpose: put the eye on the news), the header logo lands once on load with the same brick language ("Encaja": falls, squashes, settles), one scroll-entrance fade per section, hover underline changes, 1px press on every link and button (set once in `index.css`), small arrow nudge on external links. Hover never relies on color alone: the underline moves, the arrow nudges, or an underline appears. No infinite animations, no pulsing, no marquee, no scroll listeners (the header uses an IntersectionObserver sentinel). Everything respects `prefers-reduced-motion`.
+**Motion** (MOTION 2): the H1 plays once on load (the words drop like Lego bricks, then the yellow block snaps in behind "gratis"; purpose: put the eye on what the visitor gets), the header logo lands once on load with the same brick language ("Encaja": falls, squashes, settles), one scroll-entrance fade per section, hover underline changes, 1px press on every link and button (set once in `index.css`), small arrow nudge on external links. Hover never relies on color alone: the underline moves, the arrow nudges, or an underline appears. No infinite animations, no pulsing, no marquee, no scroll listeners (the header uses an IntersectionObserver sentinel). Everything respects `prefers-reduced-motion`.
 
 **Theme**: follows the OS by default; the header button ("Modo oscuro" / "Modo claro") overrides it, stored in `localStorage.theme`, applied before paint by the inline script in `index.html`. Contacto stays yellow in both themes on purpose.
 
 ## Content rules (owner decisions)
 
 - Title: **Staff Android Engineer** at MACH since 2026 · 09, in squad Prisma (owns the app's PIN and 2FA). Joined MACH as Junior in 2021 · 08; the 2021 · 08 a 2026 · 08 row is plain "Desarrollador Android" (Paul wants it general: Junior to Staff, no intermediate levels or dates). Onboarding and Recuperación de Cuenta belong to that era, not to Staff.
-- H1: "Staff Android Engineer. / Construyendo con Kotlin desde 2019." with "Staff" on the yellow block (`.staff` in `Hero.module.css`).
+- H1: "Hago apps y herramientas gratis. / Y te muestro cómo las construyo." with "gratis" on the yellow block (`.mark` in `Hero.module.css`). It matches the Instagram bio. The job title appears from Sobre down.
+- Section order: Trabajo and Skills right after the hero, then Sobre, Stack, Experiencia, Artículos. The nav follows the same order.
 - The large portrait lives in the hero (right column, LCP, preloaded in `index.html`). Sobre has no photo.
-- Eyebrow: plain line "Disponible para conversar · Santiago, Chile" with a static green dot. The dot marks a real state, so it stays; it never pulses or glows.
 - Stats must be true on the day you deploy. Today: **+7** años en Android (since 2019-05), **4** herramientas open-source (public tool repos: toml-deps-checker, deps-changelog-diff, android-gradle-analyzer, android-module-map; the pfranccino-dev-skills plugin repo is linked but not counted), **6** artículos en Medium (count the RSS feed). Update them when reality changes; never round up.
 - Project previews show real output copied from the repo README or a real run, labeled with their source ("Salida de ejemplo del README"). Never invent commands, numbers or file names. No NDA or employer content. Keep each preview to about 9 lines so all terminals share one height; cut with a `...` line and add "(recortada)" to the label instead of editing lines.
 - Leonidario opens Trabajo as an app, not as a fifth open-source tool: the stat stays at 4. The screenshot is a real capture of leonidario.app and its caption keeps the map credit (gtadb.org). Keep the fan-site note.
@@ -62,7 +61,7 @@ Where yellow goes: the block behind "Staff" in the H1, the header/favicon "P" bl
 - Only link repos that are public. Check with `curl -o /dev/null -w "%{http_code}" https://github.com/pfranccino/<repo>` before adding one.
 - Every published Medium article is on the site (6 today). Dates in `writings.json` and JSON-LD `datePublished` come from https://medium.com/feed/@pfranccino. Series posts carry `series` and `part`; the newest non-series post is featured.
 - `gustoso` and `habit-tracker-backend` are private: never link them.
-- Social channels: LinkedIn, GitHub, Medium, Instagram (@pfranccinodev) and Spotify. No Twitter/X, and no `twitter:creator` tag; the other `twitter:*` tags stay because they only shape link previews. GitHub also has a hero CTA ("Ver mi GitHub").
+- Social channels: LinkedIn, GitHub, Medium, Instagram (@pfranccinodev) and Spotify. No Twitter/X, and no `twitter:creator` tag; the other `twitter:*` tags stay because they only shape link previews. Instagram also has a hero CTA ("Ver mi Instagram").
 - Contacto makes no response-time promise.
 - All UI copy is in Spanish.
 
@@ -94,7 +93,7 @@ src/
   main.jsx             # React entry
   components/          # one file per section + CSS Module
     Header.jsx         # fixed nav, theme toggle, mobile drawer
-    Hero.jsx           # eyebrow, H1, lede, CTAs, large portrait
+    Hero.jsx           # H1, lede, CTAs, large portrait
     Sobre.jsx          # bio, verified stats, hobbies
     Stack.jsx          # 4-column tech list
     Trabajo.jsx        # tools in pairs (Dependencias, Arquitectura) with real CLI output

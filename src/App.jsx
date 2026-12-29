@@ -36,10 +36,10 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Sobre />
-        <Stack />
         <Trabajo />
         <Skills />
+        <Sobre />
+        <Stack />
         <Experience />
         <Articulos />
         <Contacto />

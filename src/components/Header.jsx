@@ -3,10 +3,10 @@ import { createPortal } from 'react-dom';
 import styles from './Header.module.css';
 
 const NAV_LINKS = [
-  { href: '#sobre', label: 'Sobre' },
-  { href: '#stack', label: 'Stack' },
   { href: '#trabajo', label: 'Trabajo' },
   { href: '#skills', label: 'Skills' },
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#stack', label: 'Stack' },
   { href: '#experiencia', label: 'Experiencia' },
   { href: '#articulos', label: 'Artículos' },
 ];

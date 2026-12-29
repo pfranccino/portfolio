@@ -2,24 +2,21 @@ import profile from '../data/profile.json';
 import styles from './Hero.module.css';
 
 // Each word is a brick that drops into place; the order sets the stagger
-const ROLE = ['Staff', 'Android', 'Engineer.'];
+const HEADLINE = ['Hago', 'apps', 'y', 'herramientas', 'gratis.'];
+const LAST = HEADLINE.length - 1;
 
 const Hero = () => {
   return (
     <section className={styles.hero} id="hero">
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.text}>
-          <p className={styles.eyebrow}>
-            Disponible para conversar · Santiago, Chile
-          </p>
-
           <h1 className={styles.h1}>
-            <span className={styles.role}>
-              {ROLE.map((word, i) => (
+            <span className={styles.headline}>
+              {HEADLINE.map((word, i) => (
                 <span key={word}>
                   {i > 0 && ' '}
                   <span
-                    className={`${styles.brick} ${i === 0 ? styles.staff : ''}`}
+                    className={`${styles.brick} ${i === LAST ? styles.mark : ''}`}
                     style={{ '--i': i }}
                   >
                     {word}
@@ -27,30 +24,35 @@ const Hero = () => {
                 </span>
               ))}
             </span>
-            <span className={styles.since}>Construyendo con Kotlin desde 2019.</span>
+            <span className={styles.since}>Y te muestro cómo las construyo.</span>
           </h1>
 
           <p className={styles.lede}>
-            Trabajo en MACH, en una app financiera de uso masivo. Me gusta aportar a la
-            comunidad: publico herramientas open-source y skills para Claude Code, y
-            escribo en Medium lo que voy aprendiendo.
+            Soy Paul. Ahora estoy con Leonidario, un mapa de GTA 6 para llevar la cuenta de lo
+            que te falta encontrar. También publico herramientas open-source para devs Android.
           </p>
 
           <div className={styles.ctas}>
-            <a href="mailto:paul.ayala023@gmail.com" className="btn primary">
-              Escríbeme
+            <a
+              href="https://leonidario.app/"
+              className="btn primary"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Abrir Leonidario (se abre en otra pestaña)"
+            >
+              Abrir Leonidario <span className={styles.arr} aria-hidden="true">↗</span>
             </a>
             <a href="#trabajo" className={styles.secondary}>
-              Ver las herramientas
+              Ver todo lo que hago
             </a>
             <a
-              href={profile.social.github}
+              href={profile.social.instagram}
               className={styles.secondary}
               target="_blank"
               rel="noreferrer"
-              aria-label="Ver mi GitHub (se abre en otra pestaña)"
+              aria-label="Ver mi Instagram (se abre en otra pestaña)"
             >
-              Ver mi GitHub <span className={styles.arr} aria-hidden="true">↗</span>
+              Ver mi Instagram <span className={styles.arr} aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -60,12 +62,12 @@ const Hero = () => {
             src="/img/profile.webp"
             srcSet="/img/profile-sm.webp 420w, /img/profile.webp 840w"
             sizes="(max-width: 760px) 40vw, 420px"
-            alt="Paul Franccino Ayala, Staff Android Engineer"
+            alt="Paul Franccino"
             width={840}
             height={1025}
             fetchPriority="high"
           />
-          <figcaption className={styles.cap}>@pfranccino</figcaption>
+          <figcaption className={styles.cap}>@pfranccinodev</figcaption>
         </figure>
       </div>
     </section>
